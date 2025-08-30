@@ -1,0 +1,48 @@
+.game-card {
+  border-radius: var(--spacing-md);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-white);
+  border: none;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.game-card .game-title {
+  font-size: var(--font-xl);
+  font-weight: bold;
+  margin-bottom: var(--spacing-sm);
+}
+
+.game-card .game-desc {
+  font-size: var(--font-sm);
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .game-card {
+    padding: var(--spacing-lg) var(--spacing-md);
+    min-height: 100px;
+  }
+  
+  .game-card .game-title {
+    font-size: var(--font-lg);
+  }
+  
+  .game-card .game-desc {
+    font-size: var(--font-xs);
+  }
+}

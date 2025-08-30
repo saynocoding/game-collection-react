@@ -1,0 +1,185 @@
+import { type GameInfo } from "../types";
+
+export const GAMES: GameInfo[] = [
+  {
+    id: "huarong",
+    name: "华容道",
+    englishName: "Huarong Pass",
+    description: "经典滑块解谜游戏",
+    path: "/games/huarong",
+    gradient: "linear-gradient(45deg, #FF6B6B, #FF8E8E)",
+  },
+  {
+    id: "gomoku",
+    name: "五子棋",
+    englishName: "Gomoku",
+    description: "连成五子即胜",
+    path: "/games/gomoku",
+    gradient: "linear-gradient(45deg, #4ECDC4, #44A08D)",
+  },
+  {
+    id: "sudoku",
+    name: "数独",
+    englishName: "Sudoku",
+    description: "数字逻辑推理",
+    path: "/games/sudoku",
+    gradient: "linear-gradient(45deg, #45B7D1, #2E86AB)",
+  },
+  {
+    id: "puzzle2048",
+    name: "2048",
+    englishName: "2048 Puzzle",
+    description: "合并方块到达2048",
+    path: "/games/2048",
+    gradient: "linear-gradient(45deg, #96CEB4, #FFEAA7)",
+  },
+  {
+    id: "idiom",
+    name: "成语接龙",
+    englishName: "Idiom Chain",
+    description: "传统文化学习游戏",
+    path: "/games/idiom",
+    gradient: "linear-gradient(45deg, #f093fb, #f5576c)",
+  },
+  {
+    id: "math",
+    name: "口算挑战",
+    englishName: "Math Challenge",
+    description: "加减法练习",
+    path: "/games/math",
+    gradient: "linear-gradient(45deg, #667eea, #764ba2)",
+  },
+  {
+    id: "mathmagic",
+    name: "数学魔法",
+    englishName: "Math Magic",
+    description: "数学概念学习游戏",
+    path: "/games/math-magic",
+    gradient: "linear-gradient(45deg, #ffecd2, #fcb69f)",
+  },
+];
+
+// 华容道棋子配置
+export const HUARONG_PIECES = [
+  {
+    id: "caocao",
+    name: "曹操",
+    width: 2,
+    height: 2,
+    x: 1,
+    y: 0,
+    class: "caocao",
+  },
+  {
+    id: "guanyu",
+    name: "关羽",
+    width: 2,
+    height: 1,
+    x: 1,
+    y: 2,
+    class: "generals",
+  },
+  {
+    id: "zhangfei",
+    name: "张飞",
+    width: 1,
+    height: 2,
+    x: 0,
+    y: 0,
+    class: "generals",
+  },
+  {
+    id: "zhaoyun",
+    name: "赵云",
+    width: 1,
+    height: 2,
+    x: 3,
+    y: 0,
+    class: "generals",
+  },
+  {
+    id: "machao",
+    name: "马超",
+    width: 1,
+    height: 2,
+    x: 0,
+    y: 2,
+    class: "generals",
+  },
+  {
+    id: "huangzhong",
+    name: "黄忠",
+    width: 1,
+    height: 2,
+    x: 3,
+    y: 2,
+    class: "generals",
+  },
+  {
+    id: "soldier1",
+    name: "兵",
+    width: 1,
+    height: 1,
+    x: 1,
+    y: 3,
+    class: "soldiers",
+  },
+  {
+    id: "soldier2",
+    name: "兵",
+    width: 1,
+    height: 1,
+    x: 2,
+    y: 3,
+    class: "soldiers",
+  },
+  {
+    id: "soldier3",
+    name: "兵",
+    width: 1,
+    height: 1,
+    x: 0,
+    y: 4,
+    class: "soldiers",
+  },
+  {
+    id: "soldier4",
+    name: "兵",
+    width: 1,
+    height: 1,
+    x: 3,
+    y: 4,
+    class: "soldiers",
+  },
+];
+
+// 游戏难度配置
+export const DIFFICULTY_CONFIG = {
+  sudoku: {
+    easy: { clues: 40 },
+    medium: { clues: 30 },
+    hard: { clues: 25 },
+    expert: { clues: 20 },
+  },
+  gomoku: {
+    easy: { depth: 2 },
+    medium: { depth: 4 },
+    hard: { depth: 6 },
+  },
+  math: {
+    easy: { range: 10, timeLimit: 60 },
+    medium: { range: 20, timeLimit: 60 },
+    hard: { range: 100, timeLimit: 60 },
+  },
+};
+
+// 音频文件配置
+export const AUDIO_CONFIG = {
+  click: "/audio/click.mp3",
+  slide: "/audio/slide.mp3",
+  place: "/audio/place.mp3",
+  win: "/audio/win.mp3",
+  lose: "/audio/lose.mp3",
+  newGame: "/audio/new-game.mp3",
+  gameStart: "/audio/game-start.mp3",
+};

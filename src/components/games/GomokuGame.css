@@ -1,0 +1,138 @@
+.drag-instructions {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  padding: var(--spacing-sm);
+  background: rgba(78, 205, 196, 0.1);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.ai-mode-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.ai-toggle-btn {
+  background: var(--text-secondary);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  transition: var(--transition);
+}
+
+.ai-toggle-btn:hover {
+  background: var(--text-primary);
+}
+
+.ai-toggle-btn.active {
+  background: var(--primary-color);
+}
+
+.difficulty-selector {
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.difficulty-title {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.difficulty-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.difficulty-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid transparent;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-xs);
+  transition: var(--transition);
+}
+
+.difficulty-btn:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.difficulty-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-hover);
+}
+
+.gomoku-board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 1px;
+  background: #8B4513;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.gomoku-cell {
+  background: #DEB887;
+  border: 1px solid #8B4513;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+.gomoku-cell.playable:hover {
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.gomoku-stone {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.gomoku-stone.black {
+  background: radial-gradient(circle at 30% 30%, #666, #000);
+}
+
+.gomoku-stone.white {
+  background: radial-gradient(circle at 30% 30%, #fff, #ddd);
+  border: 1px solid #ccc;
+}
+
+@media (max-width: 768px) {
+  .gomoku-board {
+    max-width: 350px;
+  }
+  
+  .difficulty-buttons {
+    gap: var(--spacing-xs);
+  }
+  
+  .difficulty-btn {
+    padding: 4px 8px;
+    font-size: var(--font-xs);
+  }
+  
+  .ai-toggle-btn {
+    font-size: var(--font-xs);
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}

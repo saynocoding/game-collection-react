@@ -1,0 +1,103 @@
+/* App 组件特定样式 */
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm);
+}
+
+/* 通用按钮样式 */
+.btn {
+  background: var(--primary-color);
+  color: var(--text-white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  font-size: var(--font-base);
+  font-weight: bold;
+  transition: var(--transition);
+  min-width: 100px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 按钮变体 */
+.btn-secondary {
+  background: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--text-primary);
+}
+
+.btn-danger {
+  background: #e74c3c;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+.btn-success {
+  background: #2ecc71;
+}
+
+.btn-success:hover {
+  background: #27ae60;
+}
+
+/* 卡片样式 */
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-xl);
+  max-width: 500px;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.card-large {
+  max-width: 600px;
+}
+
+.card-small {
+  max-width: 400px;
+  padding: var(--spacing-lg);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app {
+    padding: var(--spacing-xs);
+  }
+  
+  .card {
+    padding: var(--spacing-lg);
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    font-size: var(--font-sm);
+  }
+}

@@ -1,0 +1,653 @@
+/* 数独游戏样式 - 现代化游戏风格 */
+.sudoku-game {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  user-select: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--border-radius-lg);
+  min-height: calc(100vh - 120px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* 游戏头部信息 */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius);
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: var(--spacing-md);
+}
+
+.game-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius);
+  min-width: 80px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: var(--transition);
+}
+
+.stat-item:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.stat-label {
+  font-size: var(--font-xs);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: var(--font-lg);
+  font-weight: bold;
+  color: var(--text-white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.game-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.difficulty-selector {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+  font-size: var(--font-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+.difficulty-selector:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.control-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+  color: var(--text-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius);
+  font-size: var(--font-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.25));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 数独棋盘 - 现代化设计 */
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius);
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin: 0 auto var(--spacing-lg) auto;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  padding: 4px;
+}
+
+/* 数独格子 - 现代化设计 */
+.sudoku-cell {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--font-base) + 2px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border-radius: 6px;
+  color: #2c3e50;
+  border: 1px solid rgba(108, 117, 125, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.sudoku-cell:hover {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+  z-index: 2;
+}
+
+.sudoku-cell.selected {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: var(--text-white);
+  box-shadow: 0 0 25px rgba(33, 150, 243, 0.6), 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(1.12);
+  z-index: 3;
+  border: 2px solid #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.sudoku-cell.highlighted {
+  background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+  color: #01579b;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.sudoku-cell.selected.highlighted {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: var(--text-white);
+}
+
+.sudoku-cell.fixed {
+  background: linear-gradient(135deg, #37474f 0%, #263238 100%);
+  color: var(--text-white);
+  font-weight: 900;
+  cursor: default;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sudoku-cell.fixed:hover {
+  transform: none;
+  background: linear-gradient(135deg, #37474f 0%, #263238 100%);
+}
+
+.sudoku-cell.fixed.highlighted {
+  background: linear-gradient(135deg, #455a64 0%, #37474f 100%);
+  box-shadow: 0 4px 12px rgba(69, 90, 100, 0.4);
+}
+
+.sudoku-cell.invalid {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: var(--text-white);
+  animation: shake 0.6s ease-in-out;
+  box-shadow: 0 0 20px rgba(244, 67, 54, 0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.sudoku-cell.invalid.selected {
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  color: var(--text-white);
+}
+
+/* 3x3宫格边界 */
+.sudoku-cell.border-top {
+  border-top: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.sudoku-cell.border-left {
+  border-left: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 动画效果 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(-8px) scale(1.02); }
+  75% { transform: translateX(8px) scale(1.02); }
+  50% { transform: translateX(0) scale(1.05); }
+}
+
+/* 数字输入区域 - 现代化设计 */
+.number-input-section {
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: var(--spacing-md);
+}
+
+.sudoku-keyboard {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* 操作按钮面板 - 增强视觉效果 */
+.action-panel {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 100px;
+  backdrop-filter: blur(15px);
+  color: var(--text-white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.action-btn:hover::before {
+  left: 100%;
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.4), rgba(56, 142, 60, 0.4));
+}
+
+.hint-btn:hover {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.6), rgba(56, 142, 60, 0.6));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(76, 175, 80, 0.3);
+}
+
+.clear-btn {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.4), rgba(245, 124, 0, 0.4));
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.6), rgba(245, 124, 0, 0.6));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(255, 152, 0, 0.3);
+}
+
+.check-btn {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.4), rgba(25, 118, 210, 0.4));
+}
+
+.check-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.6), rgba(25, 118, 210, 0.6));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(33, 150, 243, 0.3);
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(50%);
+}
+
+.action-btn:disabled::before {
+  display: none;
+}
+
+/* 游戏完成覆盖层 - 优化设计 */
+.game-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.95) 0%, 
+    rgba(118, 75, 162, 0.95) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.overlay-content {
+  text-align: center;
+  padding: var(--spacing-3xl);
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  max-width: 400px;
+  margin: var(--spacing-lg);
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.win-text {
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: var(--font-4xl);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.completion-stats {
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-lg);
+  color: var(--text-secondary);
+}
+
+.completion-stats p {
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.completion-stats strong {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.restart-btn {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: var(--font-lg);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.restart-btn:hover {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-color) 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏说明 - 精美化设计 */
+.game-instructions {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.game-instructions h3 {
+  color: var(--text-white);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  font-size: var(--font-xl);
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+  color: var(--text-white);
+}
+
+.rule-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.rule-icon {
+  font-size: var(--font-2xl);
+  min-width: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #4caf50, #43a047);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tips {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius);
+  border-left: 4px solid #4caf50;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tips p {
+  color: var(--text-white);
+  font-size: var(--font-base);
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .sudoku-game {
+    padding: var(--spacing-md);
+    min-height: auto;
+    margin: var(--spacing-sm);
+  }
+
+  .game-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .game-stats {
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+
+  .stat-item {
+    min-width: 70px;
+    padding: var(--spacing-sm);
+  }
+
+  .game-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sudoku-board {
+    max-width: 360px;
+  }
+
+  .sudoku-cell {
+    font-size: var(--font-sm);
+  }
+
+  .number-input-section {
+    padding: var(--spacing-md);
+  }
+
+  .sudoku-keyboard {
+    max-width: 360px;
+  }
+
+  .action-panel {
+    gap: var(--spacing-sm);
+  }
+
+  .action-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-width: 80px;
+    font-size: var(--font-xs);
+  }
+
+  .game-instructions {
+    padding: var(--spacing-md);
+  }
+
+  .rules-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .rule-item {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .overlay-content {
+    padding: var(--spacing-xl);
+    margin: var(--spacing-md);
+  }
+
+  .win-text {
+    font-size: var(--font-2xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .sudoku-board {
+    width: 300px;
+    height: 300px;
+  }
+
+  .number-panel {
+    max-width: 300px;
+  }
+
+  .sudoku-cell {
+    font-size: var(--font-base);
+  }
+
+  .number-btn {
+    font-size: var(--font-base);
+  }
+
+  .game-stats {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .stat-item {
+    min-width: 70px;
+    padding: var(--spacing-sm);
+  }
+}
+
+/* 动画效果 */
+@keyframes cellAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.sudoku-cell:not(:empty) {
+  animation: cellAppear 0.2s ease-out;
+}
+
+/* 错误提示动画 */
+@keyframes shake {
+  0%, 20%, 40%, 60%, 80%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-3px);
+  }
+}
+
+.sudoku-cell.invalid {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* 完成动画 */
+@keyframes celebrate {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.overlay-content {
+  animation: celebrate 0.6s ease-in-out;
+}

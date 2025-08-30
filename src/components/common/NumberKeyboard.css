@@ -1,0 +1,179 @@
+/* 自定义数字键盘样式 */
+.number-keyboard {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.number-keyboard.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.keyboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.keyboard-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+}
+
+.keyboard-btn {
+  flex: 1;
+  min-height: 50px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-lg);
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.keyboard-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.keyboard-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.keyboard-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 数字按钮 */
+.number-btn {
+  background: #f5f5f5;
+  color: var(--text-primary);
+  border: 2px solid #e0e0e0;
+}
+
+.number-btn:hover:not(:disabled) {
+  background: #eeeeee;
+  border-color: var(--primary-color);
+}
+
+.zero-btn {
+  flex: 2;
+}
+
+/* 功能按钮 */
+.function-btn {
+  background: #e3f2fd;
+  color: #1976d2;
+  border: 2px solid #bbdefb;
+}
+
+.function-btn:hover:not(:disabled) {
+  background: #bbdefb;
+  border-color: #1976d2;
+}
+
+/* 操作按钮 */
+.action-btn {
+  background: var(--primary-color);
+  color: var(--text-white);
+  border: 2px solid var(--primary-color);
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.backspace-btn {
+  flex: 1;
+}
+
+.confirm-btn {
+  flex: 2;
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: #45a049;
+  border-color: #45a049;
+}
+
+.clear-btn {
+  background: #ff9800;
+  border-color: #ff9800;
+  color: var(--text-white);
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #f57c00;
+  border-color: #f57c00;
+}
+
+/* 底部行特殊布局 */
+.bottom-row {
+  justify-content: space-between;
+}
+
+.action-row {
+  margin-top: var(--spacing-xs);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .number-keyboard {
+    max-width: none;
+    width: 100%;
+  }
+  
+  .keyboard-btn {
+    min-height: 45px;
+    font-size: var(--font-base);
+  }
+}
+
+/* 特殊状态动画 */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.keyboard-btn:active:not(:disabled) {
+  animation: buttonPress 0.1s ease-in-out;
+}
+
+/* 键盘布局变种 */
+.number-keyboard.compact {
+  padding: var(--spacing-sm);
+}
+
+.number-keyboard.compact .keyboard-btn {
+  min-height: 40px;
+  font-size: var(--font-base);
+}
+
+.number-keyboard.large .keyboard-btn {
+  min-height: 60px;
+  font-size: var(--font-xl);
+}
